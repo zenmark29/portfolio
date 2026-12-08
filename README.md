@@ -17,6 +17,8 @@ An interesting way to manage my portfolio
                 - operatingMargin: operatingMargin
 The Alpha Vantage API client is included in `src/core/AlphaVantageClient.js`; it does not need to be installed as a separate package.
 
+Daily prices are automatically updated for all portfolios at 5:00am local time while the application is running. The update uses the same cached-price checks as a manual price sync.
+
 # keeping it clean
 - on the startup script it also checks for security vulnerabilities. I remediate them immediately, run tests, do a quick E2E test and then commit the code.
 - I run `npm outdated` from time to time and force upgrades to all outdated packages. Test and then commit.

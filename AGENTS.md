@@ -31,6 +31,10 @@ This project is a Progressive Web App (PWA) optimized for local execution. It pr
 ## Offline First
 The application must remain functional without an internet connection, relying entirely on the local SQLite database.
 
+# Dependency Security
+- Before and after adding or updating dependencies, run `npm audit` and verify the resolved dependency tree, including transitive dependencies.
+- Do not assume `npm audit fix` resolved an advisory; confirm the final audit reports no vulnerabilities and investigate any remaining findings.
+
 # Testing & Coverage
 This project maintains strict code coverage standards to ensure reliability.
 - **100% Coverage Requirement**: All logic changes must be accompanied by corresponding unit tests. Statement, Branch, and Function coverage must remain at **100%**.

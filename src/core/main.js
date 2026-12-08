@@ -9,6 +9,7 @@ import Investment from './Investment.js';
 import DatabaseManager from './DatabaseManager.js';
 import MarketData from './MarketData.js';
 import logger from './logger.js';
+import { scheduleDailyPriceUpdate, updateAllDailyPrices } from './DailyPriceScheduler.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -459,6 +460,11 @@ app.use((err, req, res, next) => {
 app.listen(port, '127.0.0.1', () => {
     logger.info(`Portfolio Web UI running on http://127.0.0.1:${port}`);
 });
+
+scheduleDailyPriceUpdate(
+    () => updateAllDailyPrices(dbManager, marketData, logger),
+    logger
+);
 
 // Validation helper for import payloads
 const validateImportSize = (text, fieldName, maxSizeKb = 512) => {

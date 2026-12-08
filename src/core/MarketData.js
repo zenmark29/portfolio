@@ -59,8 +59,8 @@ class MarketData extends BaseObject {
      * (Simplified approach - ideally requires a market calendar).
      * @returns {string} - YYYY-MM-DD
      */
-    static getPreviousBusinessDay() {
-        const date = new Date();
+    static getPreviousBusinessDay(date = new Date()) {
+        date = new Date(date);
         const dayOfWeek = date.getDay();
 
         let daysToSubtract = 1;
@@ -71,7 +71,7 @@ class MarketData extends BaseObject {
         }
 
         date.setDate(date.getDate() - daysToSubtract);
-        return date.toISOString().split('T')[0];
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
     }
     /**
      * Fetches details for a given asset ticker (e.g., name).

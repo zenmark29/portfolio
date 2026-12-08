@@ -4,7 +4,7 @@ import DatabaseManager from './DatabaseManager.js';
 import MarketData from './MarketData.js';
 import QfxParser from './QfxParser.js';
 import SavingsCsvParser from './SavingsCsvParser.js';
-
+import { setTimeout as sleep } from 'node:timers/promises';
 
 class Portfolio extends BaseObject {
     /**
@@ -280,6 +280,8 @@ class Portfolio extends BaseObject {
                 }
             } catch (error) {
                 this.log(`Failed to update price for ${inv.ticker}: ${error.message}`);
+            } finally {
+                await sleep(20_000); // To avoid hitting the API rate limit too quickly
             }
         }
 
