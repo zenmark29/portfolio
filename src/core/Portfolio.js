@@ -695,6 +695,8 @@ class Portfolio extends BaseObject {
                     }
                 } catch (error) {
                     this.log(`Failed to update fundamentals for ${ticker}: ${error.message}`);
+                } finally {
+                    await sleep(20_000); // To avoid hitting the API rate limit too quickly
                 }
             } else {
                 this.log(`Fundamentals for ${ticker} are up to date (last update: ${lastUpdate}). Skipping sync.`);
